@@ -9,6 +9,10 @@ import {
   updateSubscriptionOperation,
   mutateOperation,
 } from "./customer-service-subscription-update-plan.operation.js";
+import {
+  listCustomerSubscriptionsPage,
+  listServicePlansPage,
+} from "./customer-service-subscription-list.queries.js";
 
 @Injectable()
 export class PgCustomerServiceSubscriptionStore {
@@ -37,26 +41,8 @@ export class PgCustomerServiceSubscriptionStore {
       q.release();
     }
   }
-  async listPlans(c: CustomerSubscriptionContext, f: Record<string, string | undefined>) {
-    const v: unknown[] = [c.organizationId];
-    let w = "";
-    if (f.active !== undefined) {
-      v.push(f.active === "true");
-      w += ` and active=$${v.length}`;
-    }
-    if (f.serviceLineCode) {
-      v.push(f.serviceLineCode);
-      w += ` and service_line_code=$${v.length}`;
-    }
-    const limit = Math.min(Math.max(Number(f.limit) || 50, 1), 200),
-      offset = Math.max(Number(f.offset) || 0, 0);
-    const rows = (
-      await this.pool.query(
-        `${this.planSql} where organization_id=$1${w} order by name,id limit ${limit} offset ${offset}`,
-        v,
-      )
-    ).rows;
-    return { items: rows.map((x) => this.plan(x)), limit, offset };
+  listPlans(c: CustomerSubscriptionContext, f: Record<string, string | undefined>) {
+    return listServicePlansPage(this.pool, this.planSql, c.organizationId, f, (x) => this.plan(x));
   }
   async getPlan(c: CustomerSubscriptionContext, id: string) {
     const x = (
@@ -149,32 +135,10 @@ export class PgCustomerServiceSubscriptionStore {
       });
     });
   }
-  async listSubscriptions(c: CustomerSubscriptionContext, f: Record<string, string | undefined>) {
-    const v: unknown[] = [c.organizationId];
-    let w = "";
-    for (const [key, col] of [
-      ["customerPartyId", "customer_party_id"],
-      ["servicePlanId", "service_plan_id"],
-      ["projectId", "project_id"],
-      ["lifecycle", "lifecycle"],
-    ] as const)
-      if (f[key]) {
-        v.push(f[key]);
-        w += ` and ${col}=$${v.length}`;
-      }
-    if (f.activeOn) {
-      v.push(f.activeOn);
-      w += ` and starts_on<=$${v.length} and (ends_on is null or ends_on>=$${v.length}) and lifecycle in('active','paused')`;
-    }
-    const limit = Math.min(Math.max(Number(f.limit) || 50, 1), 200),
-      offset = Math.max(Number(f.offset) || 0, 0);
-    const rows = (
-      await this.pool.query(
-        `${this.subSql} where organization_id=$1${w} order by starts_on desc,id limit ${limit} offset ${offset}`,
-        v,
-      )
-    ).rows;
-    return { items: rows.map((x) => this.sub(x)), limit, offset };
+  listSubscriptions(c: CustomerSubscriptionContext, f: Record<string, string | undefined>) {
+    return listCustomerSubscriptionsPage(this.pool, this.subSql, c.organizationId, f, (x) =>
+      this.sub(x),
+    );
   }
   async getSubscription(c: CustomerSubscriptionContext, id: string) {
     const x = (

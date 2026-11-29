@@ -83,8 +83,15 @@ export class CustomerServiceSubscriptionService {
       throw new Error("VALIDATION_FAILED");
     if (input.recurrence !== undefined) assertRecurrence(input.recurrence as never);
   }
-  listPlans(c: CustomerSubscriptionContext, f: Record<string, string | undefined>) {
-    return this.store.listPlans(c, f).then((x) => this.envelope(c, x));
+  private listEnvelope(c: CustomerSubscriptionContext, raw: unknown) {
+    const res = raw as { data?: unknown; page?: unknown; meta?: unknown } | undefined;
+    if (res && typeof res === "object" && "data" in res && res.data !== undefined) {
+      return { ...this.envelope(c, res.data), page: res.page, meta: res.meta };
+    }
+    return this.envelope(c, raw);
+  }
+  async listPlans(c: CustomerSubscriptionContext, f: Record<string, string | undefined> = {}) {
+    return this.listEnvelope(c, await this.store.listPlans(c, f));
   }
   async getPlan(c: CustomerSubscriptionContext, id: string) {
     const x = await this.store.getPlan(c, id);
@@ -134,8 +141,11 @@ export class CustomerServiceSubscriptionService {
     this.mutation(i);
     return this.envelope(c, await this.store.deletePlan(c, id, i, k));
   }
-  listSubscriptions(c: CustomerSubscriptionContext, f: Record<string, string | undefined>) {
-    return this.store.listSubscriptions(c, f).then((x) => this.envelope(c, x));
+  async listSubscriptions(
+    c: CustomerSubscriptionContext,
+    f: Record<string, string | undefined> = {},
+  ) {
+    return this.listEnvelope(c, await this.store.listSubscriptions(c, f));
   }
   async getSubscription(c: CustomerSubscriptionContext, id: string) {
     const x = await this.store.getSubscription(c, id);

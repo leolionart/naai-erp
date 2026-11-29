@@ -26,11 +26,11 @@ export class CustomerServiceSubscriptionController {
   }
   @Get("service-plans") async listPlans(
     @Param("organizationId") o: string,
-    @Query() q: Record<string, string | undefined>,
+    @Query() query: Record<string, string | undefined>,
     @Headers("authorization") a?: string,
     @Headers("x-correlation-id") c?: string,
   ) {
-    return this.service.listPlans(await this.context(o, a, c), q);
+    return this.service.listPlans(await this.context(o, a, c), query);
   }
   @Get("service-plans/:id") async getPlan(
     @Param("organizationId") o: string,
@@ -84,11 +84,11 @@ export class CustomerServiceSubscriptionController {
   }
   @Get("customer-service-subscriptions") async list(
     @Param("organizationId") o: string,
-    @Query() q: Record<string, string | undefined>,
+    @Query() query: Record<string, string | undefined>,
     @Headers("authorization") a?: string,
     @Headers("x-correlation-id") c?: string,
   ) {
-    return this.service.listSubscriptions(await this.context(o, a, c), q);
+    return this.service.listSubscriptions(await this.context(o, a, c), query);
   }
   @Get("customer-service-subscriptions/:id") async get(
     @Param("organizationId") o: string,

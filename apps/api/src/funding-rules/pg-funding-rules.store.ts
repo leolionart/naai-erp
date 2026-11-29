@@ -18,6 +18,7 @@ import {
   toRuleView,
 } from "./pg-funding-rules.store.shared.js";
 import { updateRuleOperation } from "./funding-rules-update-rule.operation.js";
+import { type FundingRulesListQuery, listFundingRulesPage } from "./funding-rules-list.queries.js";
 
 @Injectable()
 export class PgFundingRulesStore implements FundingRulesStore {
@@ -95,6 +96,10 @@ export class PgFundingRulesStore implements FundingRulesStore {
       defaultFunding: toDefaultView(def.rows[0]),
       rules: rules.rows.map(toRuleView),
     };
+  }
+
+  listPage(organizationId: string, query: FundingRulesListQuery = {}) {
+    return listFundingRulesPage(this.pool, organizationId, query);
   }
 
   async findPartyTaxId(organizationId: string, partyId: string): Promise<string | undefined> {

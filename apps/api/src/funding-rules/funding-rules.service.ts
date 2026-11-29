@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { API_VERSION, type FundingInputContract } from "@naai-erp/contracts";
+import { API_VERSION, type FundingInputContract, type RawListQuery } from "@naai-erp/contracts";
 import { MasterDataService } from "../master-data/master-data.service.js";
 import {
   ALLOWED_FUNDING_TYPES,
@@ -82,8 +82,15 @@ export class FundingRulesService {
     }
   }
 
-  async list(context: FundingRulesContext) {
+  async list(
+    context: FundingRulesContext,
+    paging: RawListQuery & { isActive?: string | undefined } = {},
+  ) {
     if (!context.roles.some((r) => READ_ROLES.has(r))) throw new Error("FORBIDDEN");
+    if (this.store.listPage) {
+      const res = await this.store.listPage(context.organizationId, paging);
+      return { ...this.envelope(context, res.data), page: res.page, meta: res.meta };
+    }
     return this.envelope(context, await this.store.list(context.organizationId));
   }
 

@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Put,
+  Query,
 } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import type { FundingInputContract } from "@naai-erp/contracts";
@@ -30,10 +31,14 @@ export class FundingRulesController {
   @Get()
   async list(
     @Param("organizationId") organizationId: string,
+    @Query() query?: Record<string, string | undefined>,
     @Headers("authorization") authorization?: string,
     @Headers("x-correlation-id") correlationId?: string,
   ) {
-    return this.service.list(await this.context(organizationId, authorization, correlationId));
+    return this.service.list(
+      await this.context(organizationId, authorization, correlationId),
+      query,
+    );
   }
 
   @Put("default")

@@ -22,7 +22,7 @@ Anything else is either an unfinished route or a documented exception (single ag
 | `GET /commercial-documents/count` | bounded (keyset in SQL) | `apps/api/src/commercial-documents/commercial-document.controller.ts` |
 | `GET /commercial-documents/summary` | bounded (keyset in SQL) | `apps/api/src/commercial-documents/commercial-document.controller.ts` |
 | `GET /customer-receipts` | bounded (keyset in SQL) | `apps/api/src/customer-receipts/customer-receipt.controller.ts` |
-| `GET /customer-service-subscriptions` | bounded (safety net, in-memory page) | `apps/api/src/customer-service-subscriptions/customer-service-subscription.controller.ts` |
+| `GET /customer-service-subscriptions` | bounded (keyset in SQL) | `apps/api/src/customer-service-subscriptions/customer-service-subscription.controller.ts` |
 | `GET /evidence` | bounded (keyset in SQL) | `apps/api/src/evidence/evidence.controller.ts` |
 | `GET /executive-metric-policies` | bounded (safety net, in-memory page) | `apps/api/src/executive-metrics/executive-metric.controller.ts` |
 | `GET /expenses` | bounded (keyset in SQL) | `apps/api/src/expenses/expense.controller.ts` |
@@ -34,7 +34,7 @@ Anything else is either an unfinished route or a documented exception (single ag
 | `GET /forecast-versions/:forecastId/composition` | bounded (safety net, in-memory page) | `apps/api/src/forecast-components/forecast-component.controller.ts` |
 | `GET /funding-plans/export` | exception (aggregate, export, health or own cursor) | `apps/api/src/funding-plans/funding-plans.controller.ts` |
 | `GET /funding-plans/unlinked` | bounded (safety net, in-memory page) | `apps/api/src/funding-plans/funding-plans.controller.ts` |
-| `GET /funding-rules` | bounded (safety net, in-memory page) | `apps/api/src/funding-rules/funding-rules.controller.ts` |
+| `GET /funding-rules` | bounded (keyset in SQL) | `apps/api/src/funding-rules/funding-rules.controller.ts` |
 | `GET /health/live` | exception (aggregate, export, health or own cursor) | `apps/api/src/health.controller.ts` |
 | `GET /health/ready` | exception (aggregate, export, health or own cursor) | `apps/api/src/health.controller.ts` |
 | `GET /integration-sources` | bounded (safety net, in-memory page) | `apps/api/src/integration-settings/integration-settings.controller.ts` |
@@ -60,7 +60,7 @@ Anything else is either an unfinished route or a documented exception (single ag
 | `GET /revenue-targets` | bounded (keyset in SQL) | `apps/api/src/planning/planning.controller.ts` |
 | `GET /roi-definitions` | bounded (safety net, in-memory page) | `apps/api/src/executive-metrics/executive-metric.controller.ts` |
 | `GET /roi-input-facts` | bounded (safety net, in-memory page) | `apps/api/src/executive-metrics/executive-metric.controller.ts` |
-| `GET /service-plans` | bounded (safety net, in-memory page) | `apps/api/src/customer-service-subscriptions/customer-service-subscription.controller.ts` |
+| `GET /service-plans` | bounded (keyset in SQL) | `apps/api/src/customer-service-subscriptions/customer-service-subscription.controller.ts` |
 | `GET /telegram-settings` | bounded (safety net, in-memory page) | `apps/api/src/telegram-settings/telegram-settings.controller.ts` |
 | `GET /time/workers` | bounded (keyset in SQL) | `apps/api/src/time/time.controller.ts` |
 | `GET /workbook-imports/review-rows` | bounded (keyset in SQL) | `apps/api/src/workbook-imports/workbook-import.controller.ts` |

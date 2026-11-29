@@ -137,9 +137,15 @@
         "tags": ["customer-subscriptions"],
         "parameters": [
           { "$ref": "#/components/parameters/OrganizationId" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "$ref": "#/components/parameters/Cursor" },
+          { "$ref": "#/components/parameters/IncludeTotal" },
+          { "$ref": "#/components/parameters/Q" },
+          { "$ref": "#/components/parameters/Sort" },
           { "name": "serviceLineCode", "in": "query", "schema": { "type": "string" } },
           { "name": "active", "in": "query", "schema": { "type": "boolean" } }
         ],
+        "x-naai-list": true,
         "responses": {
           "200": {
             "description": "Organization-scoped service plans",
@@ -301,15 +307,23 @@
         "tags": ["customer-subscriptions"],
         "parameters": [
           { "$ref": "#/components/parameters/OrganizationId" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "$ref": "#/components/parameters/Cursor" },
+          { "$ref": "#/components/parameters/IncludeTotal" },
+          { "$ref": "#/components/parameters/Q" },
+          { "$ref": "#/components/parameters/Sort" },
           { "name": "customerId", "in": "query", "schema": { "type": "string" } },
+          { "name": "customerPartyId", "in": "query", "schema": { "type": "string" } },
           { "name": "servicePlanId", "in": "query", "schema": { "type": "string" } },
           { "name": "projectId", "in": "query", "schema": { "type": "string" } },
+          { "name": "activeOn", "in": "query", "schema": { "type": "string", "format": "date" } },
           {
             "name": "lifecycle",
             "in": "query",
             "schema": { "$ref": "#/components/schemas/CustomerSubscriptionLifecycle" }
           }
         ],
+        "x-naai-list": true,
         "responses": {
           "200": {
             "description": "Historical and current subscriptions",
@@ -2528,7 +2542,19 @@
     },
     "/api/v1/organizations/{organizationId}/funding-rules": {
       "get": {
-        "summary": "List organization default funding source and priority-ordered ingestion funding rules"
+        "operationId": "listFundingRules",
+        "tags": ["funding-rules"],
+        "summary": "List organization default funding source and priority-ordered ingestion funding rules",
+        "parameters": [
+          { "$ref": "#/components/parameters/OrganizationId" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "$ref": "#/components/parameters/Cursor" },
+          { "$ref": "#/components/parameters/IncludeTotal" },
+          { "$ref": "#/components/parameters/Q" },
+          { "$ref": "#/components/parameters/Sort" },
+          { "name": "isActive", "in": "query", "schema": { "type": "boolean" } }
+        ],
+        "x-naai-list": true
       },
       "post": {
         "summary": "Create an idempotent, audited ingestion funding rule"

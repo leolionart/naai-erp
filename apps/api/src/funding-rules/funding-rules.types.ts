@@ -4,6 +4,9 @@ import type {
   FundingRuleMatchContract,
   FundingTypeContract,
   OrganizationFundingDefaultContract,
+  PageInfo,
+  PageMeta,
+  RawListQuery,
 } from "@naai-erp/contracts";
 
 export const FUNDING_RULES_STORE = Symbol("FUNDING_RULES_STORE");
@@ -134,6 +137,17 @@ export interface FundingRulesStore {
   list(organizationId: string): Promise<{
     defaultFunding: OrganizationFundingDefaultContract;
     rules: readonly FundingRuleContract[];
+  }>;
+  listPage?(
+    organizationId: string,
+    query?: RawListQuery & { isActive?: string | undefined },
+  ): Promise<{
+    data: {
+      defaultFunding: OrganizationFundingDefaultContract;
+      rules: readonly FundingRuleContract[];
+    } & PageInfo;
+    page: PageInfo;
+    meta: PageMeta;
   }>;
   setDefault(
     context: FundingRulesContext,

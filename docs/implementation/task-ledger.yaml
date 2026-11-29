@@ -4767,6 +4767,27 @@ tasks:
       - apps/web/src/app/workspaces/telegram-settings-workspace.test.tsx
       - docs/implementation/evidence/ERP-1014/
 
+  - id: ERP-1015
+    title: SQL keyset pagination for customer service subscriptions, service plans and funding rules
+    phase: P17
+    status: done
+    dependencies: [ERP-1007]
+    business_rules: [BR-READ-001, BR-READ-002, BR-READ-003, BR-SIZE-001]
+    tests: [T-INT-READ-003]
+    evidence: docs/implementation/evidence/ERP-1015/
+    agent: antigravity
+    started_at: 2026-11-29T11:29:30+07:00
+    completed_at: 2026-11-29T11:43:00+07:00
+    completion_basis: implemented_with_pg_integration_and_repository_gates
+    planned_files:
+      - db/migrations/0082_keyset_list_indexes_3.sql
+      - db/migrations/meta/_journal.json
+      - apps/api/src/customer-service-subscriptions/
+      - apps/api/src/funding-rules/
+      - docs/api/openapi-v1.json
+      - docs/api/list-endpoint-inventory.md
+      - docs/implementation/evidence/ERP-1015/
+
 gates:
   G0: [ERP-001, ERP-002, ERP-003, ERP-004]
   G1: [ERP-100, ERP-110, ERP-120, ERP-130, ERP-140]
