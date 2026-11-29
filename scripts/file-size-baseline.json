@@ -1,17 +1,3 @@
 {
-  "apps/api/src/portable-data-packages/erp851-staging-converter.ts": 657,
-  "apps/api/src/report-exports/management-workbook.ts": 673,
-  "apps/web/src/app/workspaces/executive-metrics-workspaces.tsx": 583,
-  "apps/web/src/app/workspaces/focused-record-list-workspace.tsx": 1156,
-  "apps/web/src/app/workspaces/internal-transfer-workspace.tsx": 554,
-  "apps/web/src/app/workspaces/performance-comparison-workspaces.tsx": 620,
-  "apps/web/src/app/workspaces/planning-workspaces.tsx": 592,
-  "apps/web/src/app/workspaces/portable-data-package-workspace.tsx": 648,
-  "apps/web/src/app/workspaces/project-profitability-workspaces.tsx": 576,
-  "apps/web/src/app/workspaces/project-revenue-workspaces.tsx": 643,
-  "apps/web/src/app/workspaces/statement-session-workspace.tsx": 600,
-  "apps/web/src/components/ui/sidebar.tsx": 613,
-  "packages/domain/src/index.ts": 552,
-  "packages/domain/src/internal-transfers.ts": 604,
-  "scripts/native-dev-db.mjs": 577
+  "apps/web/src/components/ui/sidebar.tsx": 613
 }
