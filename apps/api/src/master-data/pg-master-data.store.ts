@@ -11,9 +11,25 @@ import type {
 
 const quote = (value: string): string => `"${value.replaceAll('"', '""')}"`;
 
+/** PostgreSQL OID for the DATE type. */
+const PG_DATE_OID = 1082;
+
+/** Keep DATE columns as calendar strings ("YYYY-MM-DD") so non-UTC server TZ never shifts them -1 day. */
+export const masterDataPgTypes: pg.CustomTypesConfig = {
+  getTypeParser: ((oid: number, format?: "text" | "binary") => {
+    if (oid === PG_DATE_OID && format !== "binary") {
+      return (value: string) => value;
+    }
+    return pg.types.getTypeParser(oid, format);
+  }) as typeof pg.types.getTypeParser,
+};
+
 @Injectable()
 export class PgMasterDataStore {
-  private readonly pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  private readonly pool = new pg.Pool({
+    connectionString: process.env.DATABASE_URL,
+    types: masterDataPgTypes,
+  });
 
   async authenticate(
     rawToken: string,
